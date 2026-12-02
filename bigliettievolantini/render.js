@@ -13,7 +13,7 @@ const puppeteer = require('C:/workspace/social-image-generator/node_modules/pupp
 const sharp = require('C:/workspace/social-image-generator/node_modules/sharp');
 
 const SPECS = {
-  biglietto: { html: 'biglietto.html', name: 'Biglietto', w: 89, h: 59, bleed: 2 },
+  biglietto: { html: 'biglietto.html', name: 'Biglietto', w: 88, h: 58, bleed: 1.5 }, // VistaPrint: 1,5 mm per lato
   volantino: { html: 'volantino.html', name: 'Volantino-A5', w: 152, h: 214, bleed: 2 },
 };
 const which = process.argv[2];

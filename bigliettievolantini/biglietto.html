@@ -5,15 +5,15 @@
 <title>A2Digital Solutions · Biglietto da visita</title>
 <!--
   Biglietto da visita A2Digital Solutions.
-  Formato rifilato 85x55 mm, con abbondanza 2 mm per lato = 89x59 mm.
-  Area di sicurezza: testi e QR almeno 3 mm dentro il rifilo (5 mm dal bordo pagina).
+  Formato rifilato 85x55 mm, con abbondanza 1,5 mm per lato = 88x58 mm (specifica VistaPrint).
+  Area di sicurezza: testi e QR 3,2 mm dentro il rifilo (4,7 mm dal bordo pagina).
   Grafica coerente con www.a2digital.it: navy & oro, Sora / Inter / Michroma.
 -->
 <style>
 @font-face{font-family:"Sora";src:url(../assets/fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
 @font-face{font-family:"Inter";src:url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"Michroma";src:url(../assets/fonts/michroma-latin-400-normal.woff2) format("woff2");font-weight:400}
-@page{size:89mm 59mm;margin:0}
+@page{size:88mm 58mm;margin:0}
 :root{
   --navy-950:#020816;--navy-900:#030b1f;--navy-850:#06122b;--navy-800:#0a1a3a;--navy-700:#13264f;
   --gold-50:#fff6dc;--gold-200:#f7dd94;--gold-400:#e9b949;--gold-500:#d4a23a;--gold-700:#a8741d;
@@ -25,7 +25,7 @@ html,body{background:#1b1f2a}
 body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet{display:flex;flex-direction:column;align-items:center;gap:10mm;padding:10mm 0}
 @media print{.sheet{display:block;padding:0}html,body{background:#030b1f}}
-.card{position:relative;width:89mm;height:59mm;overflow:hidden;contain:strict;background:var(--navy-900);break-after:page;isolation:isolate}
+.card{position:relative;width:88mm;height:58mm;overflow:hidden;contain:strict;background:var(--navy-900);break-after:page;isolation:isolate}
 .card:last-child{break-after:auto}
 .layer{position:absolute;inset:0;pointer-events:none}
 .gold-text{background:var(--grad-gold);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -47,7 +47,7 @@ body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;-webkit-p
 .streak{position:absolute;left:-10mm;top:6mm;width:120mm;height:.25mm;background:linear-gradient(90deg,transparent,rgba(255,226,150,.55) 45%,rgba(255,246,220,.9) 52%,rgba(255,226,150,.4) 60%,transparent);transform:rotate(-17deg);filter:blur(.08mm)}
 .streak.s2{top:52mm;left:-20mm;width:80mm;opacity:.45;transform:rotate(-17deg)}
 .front .logo{position:absolute;left:50%;top:43%;width:58mm;transform:translate(-50%,-50%);filter:drop-shadow(0 1.2mm 3mm rgba(0,0,0,.55))}
-.front .sh{position:absolute;left:0;right:0;bottom:7.2mm;display:flex;align-items:center;justify-content:center;gap:3mm;font:400 7.6pt/1 "Michroma",sans-serif;letter-spacing:.36em;color:var(--gold-200);text-transform:uppercase;padding-left:.36em}
+.front .sh{position:absolute;left:0;right:0;bottom:6.7mm;display:flex;align-items:center;justify-content:center;gap:3mm;font:400 7.6pt/1 "Michroma",sans-serif;letter-spacing:.36em;color:var(--gold-200);text-transform:uppercase;padding-left:.36em}
 .front .sh::before,.front .sh::after{content:"";width:11mm;height:.22mm;background:linear-gradient(90deg,transparent,var(--gold-400))}
 .front .sh::after{background:linear-gradient(90deg,var(--gold-400),transparent)}
 
@@ -57,7 +57,7 @@ body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;-webkit-p
   radial-gradient(52mm 40mm at 0% 100%,rgba(38,76,160,.42),transparent 70%),
   linear-gradient(150deg,#0d1f45 0%,#06122b 55%,#030b1f 100%)}
 .back .ring{position:absolute;right:-17mm;top:-19mm;width:46mm;height:46mm;border-radius:50%;border:.2mm solid rgba(233,185,73,.22);box-shadow:0 0 0 5mm rgba(233,185,73,.035),0 0 0 10mm rgba(233,185,73,.02)}
-.back .inner{position:absolute;left:5.2mm;right:5.2mm;top:5.2mm;bottom:5.2mm;display:grid;grid-template-columns:minmax(0,1fr) 21.5mm;column-gap:4.2mm}
+.back .inner{position:absolute;left:4.7mm;right:4.7mm;top:4.7mm;bottom:4.7mm;display:grid;grid-template-columns:minmax(0,1fr) 21.5mm;column-gap:4.2mm}
 .brand{display:flex;align-items:center;gap:1.6mm;margin-top:-.2mm}
 .brand img{width:10.4mm;height:auto}
 .brand span{display:flex;flex-direction:column;line-height:1}
@@ -84,7 +84,7 @@ body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;-webkit-p
 .main{display:flex;flex-direction:column}
 .svc{margin-top:auto;padding-top:2mm;border-top:.18mm solid rgba(233,185,73,.28);font:400 4.8pt/1 "Michroma",sans-serif;letter-spacing:.1em;color:var(--gold-200);text-transform:uppercase;white-space:nowrap}
 .svc i{font-style:normal;color:var(--gold-500);margin:0 .7mm}
-.foot-line{position:absolute;left:5.2mm;right:5.2mm;bottom:5.2mm;display:flex;align-items:center;gap:1.3mm;font:400 4.6pt/1 "Michroma",sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.foot-line{position:absolute;left:4.7mm;right:4.7mm;bottom:4.7mm;display:flex;align-items:center;gap:1.3mm;font:400 4.6pt/1 "Michroma",sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .foot-line i{font-style:normal;color:var(--gold-500)}
 
 /* ------- solo a schermo: un po' di vita (in stampa/render è tutto fermo) ------- */

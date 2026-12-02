@@ -5,7 +5,7 @@ Grafica coerente con www.a2digital.it (navy & oro, font Sora / Inter / Michroma 
 ## Cosa mandare in tipografia
 | Prodotto | File di stampa (CMYK, vettoriale) | Formato finito | Con abbondanza |
 |---|---|---|---|
-| Biglietto da visita fronte/retro | `biglietto/A2Digital-Biglietto-STAMPA.pdf` | 85 x 55 mm | 89 x 59 mm (2 mm per lato) |
+| Biglietto da visita fronte/retro | `biglietto/A2Digital-Biglietto-STAMPA.pdf` | 85 x 55 mm | 88 x 58 mm (1,5 mm per lato, specifica VistaPrint) |
 | Volantino A5 fronte/retro | `volantino/A2Digital-Volantino-A5-STAMPA.pdf` | 148 x 210 mm | 152 x 214 mm (2 mm per lato) |
 
 - Nei PDF STAMPA sono dichiarati TrimBox (rifilo) e BleedBox (abbondanza).
