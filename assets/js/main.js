@@ -171,7 +171,7 @@
 
   /* ---------- contatti ---------- */
   const MAIL = 'info@a2digital.it';
-  const WA = '393717518758';
+  const WA = '393522001924';
   const form = $('#cform');
   $$('[data-subject]').forEach(a => a.addEventListener('click', () => {
     const msg = form.elements.msg;

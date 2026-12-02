@@ -15,11 +15,11 @@ Grafica coerente con www.a2digital.it (navy & oro, font Sora / Inter / Michroma 
 
 ## QR
 - `qr-sito.svg` -> https://www.a2digital.it (biglietto retro, volantino fronte)
-- `qr-whatsapp.svg` -> WhatsApp +39 371 751 8758 con messaggio «Ciao! Vorrei prenotare una consulenza gratuita.» (volantino retro, icona WhatsApp al centro)
+- `qr-whatsapp.svg` -> WhatsApp Business +39 352 200 1924 con messaggio «Ciao! Vorrei prenotare una consulenza gratuita.» (volantino retro, icona WhatsApp al centro)
 - `qr-demo.svg` -> https://www.a2digital.it/#laboratorio (mini QR su «Provalo adesso», volantino retro)
 
 ## Loghi prodotti (`loghi/`)
-Sartonero e OpenGate copiati dai rispettivi progetti; FarmacoFacile e iVoucher disegnati qui. Icona WhatsApp ufficiale in `whatsapp-glyph.txt`.
+Sartonero e OpenGate copiati dai rispettivi progetti; iVoucher disegnato qui (FarmacoFacile non è più nel volantino). Icona WhatsApp ufficiale in `whatsapp-glyph.txt`.
 - Entrambi verificati con decoder (`node verify-qr.js`), anche ritagliati dal PDF finale.
 
 ## Rigenerare

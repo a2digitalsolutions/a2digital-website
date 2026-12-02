@@ -7,7 +7,7 @@ const path = require('path');
 
 const DIR = __dirname;
 const NAVY = '#0a1a3a';
-const WA_NUM = '393717518758';
+const WA_NUM = '393522001924';
 const WA_TXT = 'Ciao! Vorrei prenotare una consulenza gratuita.';
 
 const JOBS = [
