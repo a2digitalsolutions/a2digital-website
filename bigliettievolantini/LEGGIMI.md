@@ -33,6 +33,6 @@ node render.js volantino
 Il repo è pubblico e finisce sul sito: nomi, cognomi e indirizzi stanno SOLO in `privato/` (in `.gitignore`).
 - `privato/persone.js`: persone per i biglietti personali. `biglietto.html?persona=<chiave>` lascia il retro identico, ma al posto delle due righe dei numeri mette il nome della persona e il suo solo numero.
 - `privato/specs.js`: varianti aggiuntive per `render.js` (biglietti personali, targhe), con la loro cartella di output in `privato/`.
-- `privato/targa.html`: targa per pannello in alluminio, A4 orizzontale + 3 mm di abbondanza, stile alluminio o `?stile=navy`.
+- `privato/targhetta.html`: targhetta da citofono nello stile del fronte del biglietto (logo a colori a sinistra, nomi e indirizzo a destra), pannello in alluminio bianco VistaPrint 20 x 13 cm + 3 mm di abbondanza.
 - Si generano come gli altri: `node render.js <nome variante>` (l'elenco lo stampa `node render.js` senza argomenti).
 Sorgenti: `biglietto.html`, `volantino.html` (aperti nel browser sono anche animati).
