@@ -84,9 +84,8 @@ body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;-webkit-p
 .main{display:flex;flex-direction:column}
 .svc{margin-top:auto;padding-top:2mm;border-top:.18mm solid rgba(233,185,73,.28);font:400 4.8pt/1 "Michroma",sans-serif;letter-spacing:.1em;color:var(--gold-200);text-transform:uppercase;white-space:nowrap}
 .svc i{font-style:normal;color:var(--gold-500);margin:0 .7mm}
-/* ---- variante personale (biglietto.html?persona=<chiave>): al posto dei due numeri, nome + un solo numero ---- */
-.contacts li.who-name{font:700 7.8pt/1.18 "Sora",sans-serif;letter-spacing:-.005em}
-.contacts li.who-name span:last-child{padding-bottom:.35mm}
+/* ---- variante personale (biglietto.html?persona=<chiave>): accanto al numero della persona, il suo nome ---- */
+.contacts li small.who{font:600 5.4pt/1.2 "Sora",sans-serif;letter-spacing:0;padding-bottom:.2mm}
 .foot-line{position:absolute;left:4.7mm;right:4.7mm;bottom:4.7mm;display:flex;align-items:center;gap:1.3mm;font:400 4.6pt/1 "Michroma",sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
 .foot-line i{font-style:normal;color:var(--gold-500)}
 
@@ -151,23 +150,20 @@ body{font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;-webkit-p
 
 </div>
 
-<!-- Variante personale: biglietto.html?persona=<chiave> lascia il retro identico, ma al posto delle due righe
-     dei numeri (329 area tecnica + 352 WhatsApp) mette il nome della persona e il suo solo numero.
+<!-- Variante personale: biglietto.html?persona=<chiave> lascia il retro identico (entrambi i numeri), ma sulla
+     riga del numero della persona mette il suo nome al posto dell'etichetta (es. «area tecnica»).
      Le persone stanno in privato/persone.js (fuori da git: niente nomi nel repo pubblico),
      la voce di render corrispondente in privato/specs.js. -->
 <script src="privato/persone.js"></script>
 <script>
 const p = (window.PERSONE || {})[new URLSearchParams(location.search).get('persona')];
 if (p) {
-  const [tel, wa] = document.querySelectorAll('#retro .contacts li');
-  const nome = document.createElement('li');
-  nome.className = 'who-name';
-  nome.innerHTML = '<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.9-4 3.9-6.2 7.5-6.2s6.6 2.2 7.5 6.2"/></svg></span><span class="gold-text"></span>';
-  nome.lastChild.textContent = p.nome;
-  tel.replaceWith(nome);
-  wa.className = '';
-  wa.innerHTML = tel.querySelector('.ico').outerHTML;   // icona telefono, niente etichetta
-  wa.append(p.tel);
+  const solo = s => s.replace(/\D/g, '');
+  const riga = [...document.querySelectorAll('#retro .contacts li')].find(li => solo(li.textContent).includes(solo(p.tel)));
+  const et = riga && riga.querySelector('small');
+  if (!et) throw new Error('numero della persona non trovato sul retro: ' + p.tel);
+  et.className = 'who gold-text';
+  et.textContent = p.nome;
   document.title = 'A2Digital Solutions · Biglietto ' + p.nome;
 }
 </script>
