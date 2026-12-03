@@ -1,5 +1,5 @@
 // Render di stampa per biglietto e volantino A2Digital.
-// Uso: node render.js biglietto|volantino [--preview]
+// Uso: node render.js biglietto|volantino (+ varianti in privato/specs.js) [--preview]
 //  --preview : solo PNG di anteprima (veloce, per lavorarci)
 // Output per ogni prodotto, in ./<prodotto>/ :
 //  - A2Digital-<Nome>-STAMPA.pdf   PDF vettoriale CMYK con abbondanza (da mandare in tipografia)
@@ -16,15 +16,17 @@ const SPECS = {
   biglietto: { html: 'biglietto.html', name: 'Biglietto', w: 88, h: 58, bleed: 1.5 }, // VistaPrint: 1,5 mm per lato
   volantino: { html: 'volantino.html', name: 'Volantino-A5', w: 152, h: 214, bleed: 2 },
 };
+// varianti private (biglietti personali, targhe con nomi e indirizzi): privato/specs.js, fuori da git
+try { Object.assign(SPECS, require('./privato/specs.js')); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 const which = process.argv[2];
 const PREVIEW = process.argv.includes('--preview');
 const S = SPECS[which];
-if (!S) { console.error('uso: node render.js biglietto|volantino [--preview]'); process.exit(1); }
+if (!S) { console.error('uso: node render.js ' + Object.keys(SPECS).join('|') + ' [--preview]');process.exit(1); }
 
 const DIR = __dirname;
-const OUT = path.join(DIR, which);
+const OUT = path.join(DIR, S.out || which);
 fs.mkdirSync(OUT, { recursive: true });
-const URL = 'file:///' + path.join(DIR, S.html).split(path.sep).join('/');
+const URL = 'file:///' + path.join(DIR, S.html).split(path.sep).join('/') + (S.query || '');
 const DPI = 300, DSF = DPI / 96;
 const px = mm => Math.round(mm / 25.4 * DPI);
 const GS = 'C:/Program Files/gs/gs10.07.0/bin/gswin64c.exe';
@@ -35,7 +37,7 @@ const GS = 'C:/Program Files/gs/gs10.07.0/bin/gswin64c.exe';
     headless: 'new', args: ['--no-sandbox', '--force-color-profile=srgb', '--allow-file-access-from-files']
   });
   const page = await browser.newPage();
-  await page.setViewport({ width: 900, height: 1000, deviceScaleFactor: DSF });
+  await page.setViewport({ width: S.w > 200 ? 1300 : 900, height: 1000, deviceScaleFactor: DSF });
   await page.goto(URL, { waitUntil: 'networkidle0', timeout: 60000 });
   await page.evaluate(async () => { document.documentElement.classList.add('render'); await document.fonts.ready; });
   await new Promise(r => setTimeout(r, 600));
@@ -45,14 +47,14 @@ const GS = 'C:/Program Files/gs/gs10.07.0/bin/gswin64c.exe';
   if (over.length) console.warn('ATTENZIONE overflow:', JSON.stringify(over));
 
   const b = S.bleed;
-  for (const [id, label] of [['fronte', 'FRONTE'], ['retro', 'RETRO']]) {
+  for (const [id, label] of S.faces || [['fronte', 'FRONTE'], ['retro', 'RETRO']]) {
     const el = await page.$('#' + id);
     const buf = await el.screenshot({ type: 'png' });
     const full = sharp(buf).resize(px(S.w), px(S.h), { fit: 'fill' }).withMetadata({ density: DPI });
     const fullBuf = await full.png().toBuffer();
     // anteprima al formato finito (rifilata)
     await sharp(fullBuf).extract({ left: px(b), top: px(b), width: px(S.w - 2 * b), height: px(S.h - 2 * b) })
-      .resize({ width: which === 'biglietto' ? 1200 : 1400 }).png().toFile(path.join(OUT, `anteprima-${id}.png`));
+      .resize({ width: which.startsWith('biglietto') ? 1200 : 1400 }).png().toFile(path.join(OUT, `anteprima-${id}.png`));
     if (!PREVIEW) {
       await sharp(fullBuf).withMetadata({ density: DPI }).jpeg({ quality: 100, chromaSubsampling: '4:4:4' }).toFile(path.join(OUT, `A2Digital-${S.name}-${label}-300dpi.jpg`));
       await sharp(fullBuf).withMetadata({ density: DPI }).png({ compressionLevel: 9 }).toFile(path.join(OUT, `A2Digital-${S.name}-${label}-300dpi.png`));

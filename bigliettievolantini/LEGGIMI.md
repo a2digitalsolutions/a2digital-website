@@ -28,4 +28,11 @@ node gen-qr.js && node verify-qr.js
 node render.js biglietto
 node render.js volantino
 ```
+
+## Materiali personali (cartella `privato/`, fuori da git)
+Il repo è pubblico e finisce sul sito: nomi, cognomi e indirizzi stanno SOLO in `privato/` (in `.gitignore`).
+- `privato/persone.js`: persone per i biglietti personali. `biglietto.html?persona=<chiave>` lascia il retro identico, ma al posto delle due righe dei numeri mette il nome della persona e il suo solo numero.
+- `privato/specs.js`: varianti aggiuntive per `render.js` (biglietti personali, targhe), con la loro cartella di output in `privato/`.
+- `privato/targa.html`: targa per pannello in alluminio, A4 orizzontale + 3 mm di abbondanza, stile alluminio o `?stile=navy`.
+- Si generano come gli altri: `node render.js <nome variante>` (l'elenco lo stampa `node render.js` senza argomenti).
 Sorgenti: `biglietto.html`, `volantino.html` (aperti nel browser sono anche animati).
